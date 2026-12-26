@@ -1,12 +1,12 @@
 # KalkuNet Tools
 
-**Free. Fast. Forever.**
+**Fast. Free. Forever.**
 
 This repository contains the open-source frontend tools and calculators that power [kalkunet.com](https://kalkunet.com). Every tool here runs **100% in your browser** — no login, no paywalls, no watermarks, and no file uploads.
 
 If you want to audit how a tool handles your files, fix an edge case, improve a formula, or ship a new tool to thousands of daily users, pull requests are welcome.
 
-![KalkuNet Tools Preview](./assets/preview.png)
+![KalkuNet Tools Preview](./assets/kalkunet-preview.png)
 
 ---
 
