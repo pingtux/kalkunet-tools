@@ -5,6 +5,8 @@ export interface FireInput {
   expectedReturnPct: number;
   swrPct: number;
   yearsToTraditionalRetirement: number;
+  /** Optional expected annual inflation in percent. Missing or below 0 counts as 0. */
+  inflationPct?: number;
 }
 
 export interface FireResult {
@@ -12,6 +14,8 @@ export interface FireResult {
   coastFireNumber: number;
   yearsToFire: number;
   alreadyCoastFire: boolean;
+  /** The FIRE number's purchasing power in today's money once it is reached, after yearsToFire years of inflation. */
+  realFireNumber: number;
 }
 
 export function computeFire(inp: FireInput): FireResult {
@@ -27,10 +31,14 @@ export function computeFire(inp: FireInput): FireResult {
     years++;
   }
 
+  const inflation = Math.max(0, inp.inflationPct ?? 0) / 100;
+  const realFireNumber = fireNumber / Math.pow(1 + inflation, years);
+
   return {
     fireNumber,
     coastFireNumber,
     yearsToFire: years,
     alreadyCoastFire: inp.currentPortfolio >= coastFireNumber,
+    realFireNumber,
   };
 }

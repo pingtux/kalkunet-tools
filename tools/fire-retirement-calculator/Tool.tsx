@@ -10,10 +10,11 @@ export function Tool({ lang }: { lang: Lang }) {
   const [ret, setRet] = useState(7);
   const [swr, setSwr] = useState(4);
   const [yearsTrad, setYearsTrad] = useState(25);
+  const [inflation, setInflation] = useState(3);
 
   const res = useMemo(
-    () => computeFire({ annualExpenses: expenses, currentPortfolio: portfolio, annualSavings: savings, expectedReturnPct: ret, swrPct: swr, yearsToTraditionalRetirement: yearsTrad }),
-    [expenses, portfolio, savings, ret, swr, yearsTrad]
+    () => computeFire({ annualExpenses: expenses, currentPortfolio: portfolio, annualSavings: savings, expectedReturnPct: ret, swrPct: swr, yearsToTraditionalRetirement: yearsTrad, inflationPct: inflation }),
+    [expenses, portfolio, savings, ret, swr, yearsTrad, inflation]
   );
 
   return (
@@ -26,6 +27,7 @@ export function Tool({ lang }: { lang: Lang }) {
           [isId ? "Imbal Hasil (%/thn)" : "Expected Return (%/yr)", ret, setRet],
           [isId ? "Safe Withdrawal (%)" : "Safe Withdrawal (%)", swr, setSwr],
           [isId ? "Sisa Tahun Pensiun" : "Years to Age 65", yearsTrad, setYearsTrad],
+          [isId ? "Inflasi (%/thn)" : "Inflation (%/yr)", inflation, setInflation],
         ].map(([label, val, setter]) => (
           <label key={label as string} class="block font-semibold">
             {label as string}
@@ -38,10 +40,17 @@ export function Tool({ lang }: { lang: Lang }) {
           </label>
         ))}
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 bg-slate-50 dark:bg-slate-900">
           <div class="text-slate-500">{isId ? "Target Dana FIRE" : "FIRE Number"}</div>
           <div class="mt-1 font-mono text-lg font-extrabold">{Math.round(res.fireNumber).toLocaleString()}</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 bg-slate-50 dark:bg-slate-900">
+          <div class="text-slate-500">{isId ? "Daya Beli Riil (Nilai Hari Ini)" : "In Today's Money"}</div>
+          <div class="mt-1 font-mono text-lg font-extrabold">{Math.round(res.realFireNumber).toLocaleString()}</div>
+          <div class="mt-1 text-[11px] text-slate-500">
+            {isId ? `setelah ${res.yearsToFire} tahun inflasi` : `after ${res.yearsToFire} years of inflation`}
+          </div>
         </div>
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 bg-slate-50 dark:bg-slate-900">
           <div class="text-slate-500">Coast FIRE Target</div>
