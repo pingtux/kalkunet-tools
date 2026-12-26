@@ -200,27 +200,50 @@ const args = parseArgs(process.argv.slice(2));
 const data = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
 
 if (!args.sync) {
-  if (!args.platform || !args.amount || args.usd === undefined) {
+  if (!args.platform || !args.amount) {
     console.error(
-      'Usage:\n  npm run log-donation -- --platform="Saweria" --amount="Rp 100.000" --usd=6 [--supporter="Budi"] [--github="budi"] [--note="Keep it up"]\n  npm run log-donation -- --sync'
+      'Usage:\n  npm run log-donation -- --platform="Saweria" --amount="Rp 100.000" [--usd=6] [--supporter="Budi"] [--github="budi"] [--note="Keep it up"]\n  npm run log-donation -- --sync'
     );
     process.exit(1);
   }
-  const usdNum = Number(args.usd);
+
+  let usdNum = args.usd !== undefined && String(args.usd).trim() !== "" ? Number(args.usd) : NaN;
+  if (!Number.isFinite(usdNum)) {
+    const rawAmount = String(args.amount).trim();
+    if (/^\s*\$|usd/i.test(rawAmount)) {
+      usdNum = Number(rawAmount.replace(/[^0-9.]/g, ""));
+    } else if (/rp|idr/i.test(rawAmount)) {
+      const idr = Number(rawAmount.replace(/[^0-9]/g, ""));
+      const idrPerUsd = Number(process.env.IDR_PER_USD) || 16500;
+      usdNum = Math.round((idr / idrPerUsd) * 100) / 100;
+    }
+  }
   if (!Number.isFinite(usdNum) || usdNum < 0) {
-    console.error("Invalid --usd value.");
+    console.error("Invalid or missing --usd value (could not infer from --amount).");
     process.exit(1);
   }
+
   const today = args.date || new Date().toISOString().slice(0, 10);
-  const githubClean = args.github ? String(args.github).replace(/^@/, "").trim() : undefined;
+  const noteStr = args.note ? String(args.note).trim() : "";
+  const supporterStr = args.supporter ? String(args.supporter).trim() : "";
+
+  // Auto-detect @github-handle from --github, --supporter, or --note
+  const ghRegex = /(?:^|\s)@([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?)\b/;
+  let githubClean = args.github ? String(args.github).replace(/^@/, "").trim() : "";
+  if (!githubClean) {
+    const matchSupporter = supporterStr.match(ghRegex);
+    const matchNote = noteStr.match(ghRegex);
+    githubClean = (matchSupporter?.[1] || matchNote?.[1] || "").trim();
+  }
+
   const entry = {
     date: today,
-    supporter: args.supporter ? String(args.supporter).trim() : githubClean ? `@${githubClean}` : "Anonymous",
+    supporter: supporterStr || (githubClean ? `@${githubClean}` : "Anonymous"),
     ...(githubClean ? { github: githubClean } : {}),
     platform: String(args.platform).trim(),
     amountOriginal: String(args.amount).trim(),
     amountUsd: usdNum,
-    ...(args.note ? { note: String(args.note).trim() } : {}),
+    ...(noteStr ? { note: noteStr } : {}),
   };
   data.entries.push(entry);
   data.lastUpdated = today;

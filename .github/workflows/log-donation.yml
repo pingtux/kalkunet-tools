@@ -1,0 +1,101 @@
+name: Log Donation
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Donation platform"
+        required: true
+        type: choice
+        options:
+          - Saweria
+          - SociaBuzz
+          - Hardware Sponsor
+      amount:
+        description: "Original amount (e.g. Rp 100.000 or $25)"
+        required: true
+        type: string
+      usd:
+        description: "USD equivalent (optional for Rp/$ amounts; auto-calculated if blank)"
+        required: false
+        type: string
+        default: ""
+      supporter:
+        description: "Supporter name or @github-handle (leave blank for Anonymous)"
+        required: false
+        type: string
+        default: ""
+      github:
+        description: "GitHub username without @ (optional; also auto-detected from @handle in note)"
+        required: false
+        type: string
+        default: ""
+      note:
+        description: "Short public message / note (optional)"
+        required: false
+        type: string
+        default: ""
+
+  repository_dispatch:
+    types: [donation-received]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.DONATION_BOT_TOKEN || github.token }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Record donation and update ledger
+        env:
+          INPUT_PLATFORM: ${{ github.event.inputs.platform || github.event.client_payload.platform }}
+          INPUT_AMOUNT: ${{ github.event.inputs.amount || github.event.client_payload.amount }}
+          INPUT_USD: ${{ github.event.inputs.usd || github.event.client_payload.usd }}
+          INPUT_SUPPORTER: ${{ github.event.inputs.supporter || github.event.client_payload.supporter }}
+          INPUT_GITHUB: ${{ github.event.inputs.github || github.event.client_payload.github }}
+          INPUT_NOTE: ${{ github.event.inputs.note || github.event.client_payload.note }}
+        run: |
+          args=(--platform="$INPUT_PLATFORM" --amount="$INPUT_AMOUNT")
+          if [ -n "$INPUT_USD" ]; then args+=(--usd="$INPUT_USD"); fi
+          if [ -n "$INPUT_SUPPORTER" ]; then args+=(--supporter="$INPUT_SUPPORTER"); fi
+          if [ -n "$INPUT_GITHUB" ]; then args+=(--github="$INPUT_GITHUB"); fi
+          if [ -n "$INPUT_NOTE" ]; then args+=(--note="$INPUT_NOTE"); fi
+          node scripts/log-donation.mjs "${args[@]}"
+
+      - name: Commit and publish update
+        env:
+          GH_TOKEN: ${{ secrets.DONATION_BOT_TOKEN || github.token }}
+          INPUT_PLATFORM: ${{ github.event.inputs.platform || github.event.client_payload.platform }}
+          INPUT_AMOUNT: ${{ github.event.inputs.amount || github.event.client_payload.amount }}
+        run: |
+          git config user.name "kalkunet-bot"
+          git config user.email "contact@kalkunet.com"
+          git add donations.json DONATIONS.md README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(donations): log ${INPUT_PLATFORM} donation (${INPUT_AMOUNT})"
+          if git push origin HEAD:main; then
+            echo "Pushed directly to main."
+          else
+            BRANCH="donations/log-$(date +%Y%m%d-%H%M%S)"
+            git checkout -b "$BRANCH"
+            git push origin "$BRANCH"
+            gh pr create \
+              --title "Log ${INPUT_PLATFORM} donation (${INPUT_AMOUNT})" \
+              --body "Automated public ledger update for a new donation via **${INPUT_PLATFORM}** (${INPUT_AMOUNT})." \
+              --base main \
+              --head "$BRANCH"
+          fi
