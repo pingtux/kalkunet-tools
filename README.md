@@ -6,7 +6,7 @@
 
 **Fast. Free. Forever.**
 
-This repository contains the open-source frontend tools and calculators that power [kalkunet.com](https://kalkunet.com). Every tool here runs **100% in your browser** — no login, no paywalls, no watermarks, and no file uploads.
+This repository contains the open-source frontend tools and calculators that power [kalkunet.com](https://kalkunet.com). Every tool here runs **100% in your browser**, with no login, no paywalls, no watermarks, and no file uploads.
 
 If you want to audit how a tool handles your files, fix an edge case, improve a formula, or ship a new tool to thousands of daily users, pull requests are welcome.
 
@@ -67,7 +67,7 @@ KalkuNet is built and hosted independently. Because nearly all computation happe
 | :--- | :--- |
 | **Machine** | Dell OptiPlex 3050 Micro |
 | **CPU** | Intel Core i5-6500T (4 cores, 35W TDP, ~34°C idle) |
-| **Memory** | 16 GB (2× 8 GB Samsung DDR4 SODIMM @ 2133 MT/s — 2/2 slots full) |
+| **Memory** | 16 GB (2× 8 GB Samsung DDR4 SODIMM @ 2133 MT/s, 2/2 slots full) |
 | **Storage** | 256 GB SK Hynix BC501 NVMe SSD (PCIe x2, single drive, no RAID, ~61°C) |
 | **OS & Runtime** | Ubuntu 24.04.4 LTS · Docker |
 
@@ -82,19 +82,19 @@ Every tool on KalkuNet is **100% free forever**, whether or not you ever donate.
 If a tool here saved you time or helped you avoid a monthly subscription, and you'd like to chip in toward retiring the OptiPlex into a more reliable home node (modern multi-core CPU, 32 GB+ RAM, mirrored dual NVMe RAID, and a proper UPS), voluntary support is always appreciated:
 
 - **International / Global (SociaBuzz):** https://sociabuzz.com/kalkunet/donate
-- **Indonesia (Saweria — QRIS, GoPay, OVO, DANA, Bank):** https://saweria.co/kalkunet
+- **Indonesia (Saweria: QRIS, GoPay, OVO, DANA, Bank):** https://saweria.co/kalkunet
 
-**Next Node Upgrade Goal:** `$0 / $450` (0% — modern multi-core Mini PC, 32 GB RAM, dual NVMe RAID-1, UPS)
+**Next Node Upgrade Goal:** `$0 / $450` (0%, modern multi-core Mini PC, 32 GB RAM, dual NVMe RAID-1, UPS)
 
 ### Infrastructure Supporters
 
-A small thank-you wall for supporters who choose to be credited (optional — leave your name or `@github-handle` in your donation note):
+A small thank-you wall for supporters who choose to be credited (optional, just leave your name or `@github-handle` in your donation note):
 
 <!-- When a supporter shares their GitHub handle, add them here:
 <a href="https://github.com/USERNAME" title="@USERNAME"><img src="https://github.com/USERNAME.png?size=48" width="48" height="48" alt="@USERNAME" /></a>
 -->
 
-- *First spot is open — thank you for keeping independent web tools alive.*
+- *First spot is open. Thank you for keeping independent web tools alive.*
 
 ---
 

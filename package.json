@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Open-source client-side tools and calculators from KalkuNet (kalkunet.com) — Free. Fast. Forever.",
+  "description": "Open-source client-side tools and calculators from KalkuNet (kalkunet.com). Fast. Free. Forever.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
