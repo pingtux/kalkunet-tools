@@ -81,8 +81,11 @@ Every tool on KalkuNet is **100% free forever**, whether or not you ever donate.
 
 If a tool here saved you time or helped you avoid a monthly subscription, voluntary support goes toward retiring the 10-year-old OptiPlex into a dedicated, long-term build and hosting node:
 
+<!-- DONATION_PROGRESS:START -->
 - **Target Machine:** Minisforum MS-02 Ultra (Intel Core Ultra 9 285HX, 192 GB DDR5 ECC RAM, 2 TB NVMe SSD)
-- **Progress:** `$0 / $5,000` (all-in: $3,899 unit + Indonesian import taxes, VAT, and customs clearance + shipping/insurance, platform fees, and a UPS backup unit)
+- **Progress:** **$0 / $5,000** (`[--------------------] 0.0%`) (all-in: $3,899 unit + Indonesian import taxes, VAT, and customs clearance + shipping/insurance, platform fees, and a UPS backup unit)
+- **Transparency:** Every donation is logged publicly in [DONATIONS.md](./DONATIONS.md) (0 recorded so far).
+<!-- DONATION_PROGRESS:END -->
 
 **Why this hardware?**
 - **24/7 reliability:** ECC memory, 4-bay NVMe RAID redundancy, and Intel vPro remote management instead of a single warm NVMe drive.
@@ -97,13 +100,11 @@ If a tool here saved you time or helped you avoid a monthly subscription, volunt
 
 ### Infrastructure Supporters
 
-A thank-you wall for supporters who choose to be credited (optional: leave your name or `@github-handle` in your donation note; hardware sponsors may also include a logo and link):
+Every donation received (via SociaBuzz, Saweria, or hardware sponsorship) is logged publicly in [DONATIONS.md](./DONATIONS.md). Leave your name or `@github-handle` in your donation note to be credited below (or stay `Anonymous` if you prefer privacy; hardware sponsors may also include a logo and link):
 
-<!-- When a supporter shares their GitHub handle, add them here:
-<a href="https://github.com/USERNAME" title="@USERNAME"><img src="https://github.com/USERNAME.png?size=48" width="48" height="48" alt="@USERNAME" /></a>
--->
-
-- *First spot is open. Thank you for keeping independent web tools alive.*
+<!-- SUPPORTERS_WALL:START -->
+- *First spot is open. Every donation (named or Anonymous) is logged transparently in [DONATIONS.md](./DONATIONS.md).*
+<!-- SUPPORTERS_WALL:END -->
 
 ---
 
