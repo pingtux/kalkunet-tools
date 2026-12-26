@@ -1,4 +1,4 @@
-import { useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { CATEGORY_LABELS, TOOLS } from "../tools";
 import type { Lang } from "../tools/types";
 
@@ -7,6 +7,20 @@ export function App() {
   const [dark, setDark] = useState(false);
   const [query, setQuery] = useState("");
   const [activeSlug, setActiveSlug] = useState(TOOLS[0]?.meta.slug ?? "");
+
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchRef.current?.focus();
+        searchRef.current?.select();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const toggleDark = () => {
     const next = !dark;
@@ -64,6 +78,7 @@ export function App() {
       <div class="mx-auto w-full max-w-7xl flex-1 grid grid-cols-1 md:grid-cols-[270px_1fr] gap-6 px-4 py-6">
         <aside class="space-y-3">
           <input
+            ref={searchRef}
             type="search"
             value={query}
             onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
