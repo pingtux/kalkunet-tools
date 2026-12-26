@@ -79,16 +79,25 @@ The setup works well for a lean static-first architecture, though it has real ph
 
 Every tool on KalkuNet is **100% free forever**, whether or not you ever donate.
 
-If a tool here saved you time or helped you avoid a monthly subscription, and you'd like to chip in toward retiring the OptiPlex into a more reliable home node (modern multi-core CPU, 32 GB+ RAM, mirrored dual NVMe RAID, and a proper UPS), voluntary support is always appreciated:
+If a tool here saved you time or helped you avoid a monthly subscription, voluntary support goes toward retiring the 10-year-old OptiPlex into a dedicated, long-term build and hosting node:
+
+- **Target Machine:** Minisforum MS-02 Ultra (Intel Core Ultra 9 285HX, 192 GB DDR5 ECC RAM, 2 TB NVMe SSD)
+- **Progress:** `$0 / $5,000` (all-in: $3,899 unit + Indonesian import taxes, VAT, and customs clearance + shipping/insurance, platform fees, and a UPS backup unit)
+
+**Why this hardware?**
+- **24/7 reliability:** ECC memory, 4-bay NVMe RAID redundancy, and Intel vPro remote management instead of a single warm NVMe drive.
+- **Faster community CI & builds:** Self-hosted CI/CD runners for TypeScript, WebAssembly, and Rust builds on contributor pull requests.
+- **Local open-source AI R&D:** Testing and quantizing lightweight open-source AI/WASM models locally so we can keep shipping new browser-side tools with zero cloud API bills.
+
+### Ways to Support
 
 - **International / Global (SociaBuzz):** https://sociabuzz.com/kalkunet/donate
 - **Indonesia (Saweria: QRIS, GoPay, OVO, DANA, Bank):** https://saweria.co/kalkunet
-
-**Next Node Upgrade Goal:** `$0 / $450` (0%, modern multi-core Mini PC, 32 GB RAM, dual NVMe RAID-1, UPS)
+- **Hardware / Direct Sponsorship:** If you are a developer, community, or brand interested in directly sponsoring the server unit or supporting components (such as NVMe drives or a UPS), please email [contact@kalkunet.com](mailto:contact@kalkunet.com) first so we can coordinate shipping and Indonesian customs clearance smoothly.
 
 ### Infrastructure Supporters
 
-A small thank-you wall for supporters who choose to be credited (optional, just leave your name or `@github-handle` in your donation note):
+A thank-you wall for supporters who choose to be credited (optional: leave your name or `@github-handle` in your donation note; hardware sponsors may also include a logo and link):
 
 <!-- When a supporter shares their GitHub handle, add them here:
 <a href="https://github.com/USERNAME" title="@USERNAME"><img src="https://github.com/USERNAME.png?size=48" width="48" height="48" alt="@USERNAME" /></a>
