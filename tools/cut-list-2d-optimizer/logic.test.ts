@@ -11,4 +11,16 @@ describe("cut-list-2d-optimizer", () => {
     expect(plan.unfitted).toBe(0);
     expect(plan.utilizationPct).toBeGreaterThan(90);
   });
+
+  it("accounts for saw-blade kerf between adjacent parts", () => {
+    const parts = [{ label: "A", w: 500, h: 500, qty: 2 }];
+    expect(optimizeCutList(1000, 500, parts, 0).sheetsUsed).toBe(1);
+    expect(optimizeCutList(1000, 500, parts, 3).sheetsUsed).toBe(2);
+    expect(optimizeCutList(1003, 500, parts, 3).sheetsUsed).toBe(1);
+  });
+
+  it("defaults kerf to 3mm", () => {
+    const parts = [{ label: "A", w: 500, h: 500, qty: 2 }];
+    expect(optimizeCutList(1000, 500, parts).sheetsUsed).toBe(2);
+  });
 });

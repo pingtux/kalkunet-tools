@@ -8,6 +8,7 @@ export function Tool({ lang }: { lang: Lang }) {
   const isId = lang === "id";
   const [sheetW, setSheetW] = useState(2440);
   const [sheetH, setSheetH] = useState(1220);
+  const [kerf, setKerf] = useState(3);
   const [raw, setRaw] = useState("Door Panel,600,800,4\nShelf,800,350,4\nDrawer Front,400,200,6");
 
   const parts = useMemo<PartSpec[]>(() => {
@@ -17,12 +18,12 @@ export function Tool({ lang }: { lang: Lang }) {
     });
   }, [raw]);
 
-  const plan = useMemo(() => optimizeCutList(sheetW, sheetH, parts), [sheetW, sheetH, parts]);
+  const plan = useMemo(() => optimizeCutList(sheetW, sheetH, parts, kerf), [sheetW, sheetH, parts, kerf]);
   const firstSheet = plan.placed.filter((r) => r.sheet === 1);
 
   return (
     <div class="space-y-4 text-xs">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
         <label class="block font-semibold">
           {isId ? "Lebar Lembaran (mm)" : "Sheet Width (mm)"}
           <input type="number" value={sheetW} onInput={(e) => setSheetW(Number((e.target as HTMLInputElement).value))} class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono" />
@@ -30,6 +31,10 @@ export function Tool({ lang }: { lang: Lang }) {
         <label class="block font-semibold">
           {isId ? "Tinggi Lembaran (mm)" : "Sheet Height (mm)"}
           <input type="number" value={sheetH} onInput={(e) => setSheetH(Number((e.target as HTMLInputElement).value))} class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono" />
+        </label>
+        <label class="block font-semibold">
+          {isId ? "Kerf Gergaji (mm)" : "Saw Kerf (mm)"}
+          <input type="number" min={0} step="0.5" value={kerf} onInput={(e) => setKerf(Number((e.target as HTMLInputElement).value))} class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono" />
         </label>
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 bg-slate-50 dark:bg-slate-900 flex items-center justify-between">
           <div>

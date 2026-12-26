@@ -22,8 +22,10 @@ export interface CutPlanResult {
   unfitted: number;
 }
 
-/** Shelf-based First-Fit Decreasing Height (FFDH) 2D sheet packing with rotation support. */
-export function optimizeCutList(sheetW: number, sheetH: number, parts: PartSpec[]): CutPlanResult {
+/** Shelf-based First-Fit Decreasing Height (FFDH) 2D sheet packing with rotation support.
+ * Each part consumes `kerfMm` of extra width/height for the saw cut (default 3mm). */
+export function optimizeCutList(sheetW: number, sheetH: number, parts: PartSpec[], kerfMm = 3): CutPlanResult {
+  const kerf = Math.max(0, Number.isFinite(kerfMm) ? kerfMm : 0);
   const sw = Math.max(1, sheetW);
   const sh = Math.max(1, sheetH);
   const items: Array<{ label: string; w: number; h: number }> = [];
@@ -50,7 +52,7 @@ export function optimizeCutList(sheetW: number, sheetH: number, parts: PartSpec[
         for (const [rw, rh] of orientations) {
           if (rh <= shelf.h && shelf.x + rw <= sw) {
             placed.push({ label: it.label, x: shelf.x, y: shelf.y, w: rw, h: rh, sheet: sIdx + 1 });
-            shelf.x += rw;
+            shelf.x += rw + kerf;
             done = true;
             break;
           }
@@ -58,10 +60,10 @@ export function optimizeCutList(sheetW: number, sheetH: number, parts: PartSpec[
         if (done) break;
       }
       if (!done) {
-        const usedH = shelves.reduce((sum, s) => sum + s.h, 0);
+        const usedH = shelves.reduce((sum, s) => sum + s.h + kerf, 0);
         for (const [rw, rh] of orientations) {
           if (rw <= sw && usedH + rh <= sh) {
-            shelves.push({ y: usedH, h: rh, x: rw });
+            shelves.push({ y: usedH, h: rh, x: rw + kerf });
             placed.push({ label: it.label, x: 0, y: usedH, w: rw, h: rh, sheet: sIdx + 1 });
             done = true;
             break;
@@ -77,7 +79,7 @@ export function optimizeCutList(sheetW: number, sheetH: number, parts: PartSpec[
         continue;
       }
       const [rw, rh] = fit;
-      sheets.push([{ y: 0, h: rh, x: rw }]);
+      sheets.push([{ y: 0, h: rh, x: rw + kerf }]);
       placed.push({ label: it.label, x: 0, y: 0, w: rw, h: rh, sheet: sheets.length });
     }
   }
